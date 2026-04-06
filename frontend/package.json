@@ -1,0 +1,28 @@
+{
+  "name": "techstudy-tracker-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TechStudy Tracker - Personalized Learning Platform Frontend",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "lint": "echo 'Linting not configured yet'",
+    "clean": "rm -rf dist node_modules/.vite"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.1",
+    "axios": "^1.6.5",
+    "react-calendar": "^4.8.0",
+    "recharts": "^2.10.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.11"
+  }
+}
