@@ -9,7 +9,9 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DATABASE_URL
-        value: sqlite:///./techstudy.db
+        fromDatabase:
+          name: techstudy-db
+          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: ALGORITHM
@@ -20,3 +22,9 @@ services:
         value: 3.11.0
       - key: CORS_ORIGINS
         value: https://tech-frontend-wine.vercel.app
+
+databases:
+  - name: techstudy-db
+    databaseName: techstudy
+    plan: free
+    region: oregon
