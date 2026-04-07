@@ -11,14 +11,28 @@ app = FastAPI(
     redoc_url="/api/redoc"
 )
 
-# Start email scheduler on startup (optional - requires apscheduler)
+# Initialize database and start services on startup
 @app.on_event("startup")
 async def startup_event():
+    # Initialize database tables
+    try:
+        from app.database import engine, Base
+        from app.models import User, LearningPath, DailyTask, Quiz, QuizQuestion, QuizAttempt, Interview
+        print("Creating database tables...")
+        Base.metadata.create_all(bind=engine)
+        print("Database tables created successfully!")
+    except Exception as e:
+        print(f"Database initialization error: {e}")
+    
+    # Start email scheduler (optional - requires apscheduler)
     try:
         from app.services.scheduler_service import start_scheduler
         start_scheduler()
+        print("Email scheduler started successfully!")
     except ImportError:
         print("Scheduler not available - install apscheduler to enable email notifications")
+    except Exception as e:
+        print(f"Scheduler error: {e}")
 
 # Stop scheduler on shutdown
 @app.on_event("shutdown")
@@ -78,3 +92,21 @@ def read_root():
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "service": "TechStudy Tracker API"}
+
+@app.get("/init-db")
+def initialize_database():
+    """Manually initialize database tables"""
+    try:
+        from app.database import engine, Base
+        from app.models import User, LearningPath, DailyTask, Quiz, QuizQuestion, QuizAttempt, Interview
+        Base.metadata.create_all(bind=engine)
+        return {
+            "status": "success",
+            "message": "Database tables created successfully",
+            "tables": ["users", "learning_paths", "daily_tasks", "quizzes", "quiz_questions", "quiz_attempts", "interviews"]
+        }
+    except Exception as e:
+        return {
+            "status": "error",
+            "message": str(e)
+        }
